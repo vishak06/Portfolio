@@ -3,8 +3,9 @@
   --bg2: #141416;
   --card: #18181c;
   --border: #2a2a30;
-  --accent: #c8f04c;
-  --accent2: #a8d63a;
+  --accent: #7a1f2b;
+  --accent2: #5f1721;
+  --accent-contrast: #f9edf0;
   --text: #e8e8ec;
   --muted: #7a7a88;
   --white: #ffffff;
@@ -58,13 +59,13 @@ nav {
 .nav-links a:hover { color: var(--accent); }
 .nav-cta {
   background: var(--accent) !important;
-  color: #0e0e10 !important;
+  color: var(--accent-contrast) !important;
   padding: 0.4rem 1.1rem;
   border-radius: 50px;
   font-weight: 500 !important;
   transition: background 0.2s, transform 0.15s;
 }
-.nav-cta:hover { background: var(--accent2) !important; transform: translateY(-1px); color: #0e0e10 !important; }
+.nav-cta:hover { background: var(--accent2) !important; transform: translateY(-1px); color: var(--accent-contrast) !important; }
 .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 0.3rem; }
 .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
 
@@ -72,6 +73,7 @@ nav {
 #hero {
   min-height: 100vh;
   display: flex;
+  justify-content: center;
   align-items: center;
   padding: 8rem 5% 4rem;
   position: relative;
@@ -79,18 +81,18 @@ nav {
 }
 .hero-glow {
   position: absolute;
-  top: -10%; left: -5%;
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(200,240,76,0.07) 0%, transparent 70%);
+  top: -20%; left: -6%;
+  width: 760px; height: 760px;
+  background: radial-gradient(circle, rgba(122,31,43,0.16) 0%, transparent 72%);
   pointer-events: none;
 }
-.hero-inner { max-width: 820px; position: relative; z-index: 1; }
+.hero-inner { width: min(1100px, 100%); max-width: 1100px; position: relative; z-index: 1; }
 .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(200,240,76,0.1);
-  border: 1px solid rgba(200,240,76,0.25);
+  background: rgba(122,31,43,0.14);
+  border: 1px solid rgba(122,31,43,0.32);
   color: var(--accent);
   font-size: 0.78rem;
   font-weight: 500;
@@ -139,16 +141,16 @@ nav {
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 .btn-primary {
   background: var(--accent);
-  color: #0e0e10;
+  color: var(--accent-contrast);
   padding: 0.8rem 2rem;
   border-radius: 50px;
   text-decoration: none;
   font-weight: 500;
   font-size: 0.95rem;
   transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-  box-shadow: 0 4px 24px rgba(200,240,76,0.2);
+  box-shadow: 0 4px 24px rgba(122,31,43,0.35);
 }
-.btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(200,240,76,0.3); }
+.btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(122,31,43,0.45); }
 .btn-ghost {
   background: transparent;
   color: var(--text);
@@ -180,6 +182,14 @@ nav {
 
 /* SECTIONS */
 section { padding: 6rem 5%; position: relative; z-index: 1; }
+section:not(#hero) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+section:not(#hero) > * {
+  width: min(1100px, 100%);
+}
 .section-label {
   display: inline-flex; align-items: center; gap: 0.6rem;
   font-size: 0.72rem; font-weight: 500; color: var(--accent);
@@ -209,12 +219,12 @@ section { padding: 6rem 5%; position: relative; z-index: 1; }
   background: linear-gradient(90deg, var(--accent), transparent);
   opacity: 0; transition: opacity 0.3s;
 }
-.project-card:hover { border-color: rgba(200,240,76,0.3); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+.project-card:hover { border-color: rgba(122,31,43,0.4); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
 .project-card:hover::before { opacity: 1; }
 .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
 .project-icon {
   width: 42px; height: 42px; border-radius: 10px;
-  background: rgba(200,240,76,0.1); border: 1px solid rgba(200,240,76,0.2);
+  background: rgba(122,31,43,0.14); border: 1px solid rgba(122,31,43,0.28);
   display: flex; align-items: center; justify-content: center;
   font-size: 1.1rem; color: var(--accent);
 }
@@ -238,12 +248,12 @@ section { padding: 6rem 5%; position: relative; z-index: 1; }
   display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
   transition: border-color 0.2s, transform 0.2s;
 }
-.edu-card:hover { border-color: rgba(200,240,76,0.25); transform: translateX(4px); }
+.edu-card:hover { border-color: rgba(122,31,43,0.4); transform: translateX(4px); }
 .edu-left { flex: 1; }
 .edu-school { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.25rem; letter-spacing: -0.02em; }
 .edu-degree { color: var(--muted); font-size: 0.9rem; }
 .edu-score {
-  background: rgba(200,240,76,0.1); border: 1px solid rgba(200,240,76,0.2);
+  background: rgba(122,31,43,0.14); border: 1px solid rgba(122,31,43,0.28);
   color: var(--accent); font-size: 0.8rem; font-weight: 500;
   padding: 0.3rem 0.8rem; border-radius: 50px; white-space: nowrap;
 }
@@ -256,7 +266,7 @@ section { padding: 6rem 5%; position: relative; z-index: 1; }
   border-radius: var(--radius); padding: 2rem; max-width: 720px;
   transition: border-color 0.2s;
 }
-.exp-card:hover { border-color: rgba(200,240,76,0.3); }
+.exp-card:hover { border-color: rgba(122,31,43,0.4); }
 .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
 .exp-company { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--white); letter-spacing: -0.02em; }
 .exp-role { color: var(--accent); font-size: 0.85rem; margin-top: 0.2rem; }
@@ -270,7 +280,7 @@ section { padding: 6rem 5%; position: relative; z-index: 1; }
   padding: 0.7rem 1.2rem; display: flex; align-items: center; gap: 0.6rem;
   font-size: 0.85rem; color: var(--text); transition: border-color 0.2s;
 }
-.hack-badge:hover { border-color: rgba(200,240,76,0.3); }
+.hack-badge:hover { border-color: rgba(122,31,43,0.4); }
 .hack-badge i { color: var(--accent); }
 
 /* ABOUT */
@@ -283,7 +293,7 @@ section { padding: 6rem 5%; position: relative; z-index: 1; }
   border-radius: var(--radius); padding: 1.4rem; text-align: center;
   transition: border-color 0.2s, transform 0.2s;
 }
-.stat-card:hover { border-color: rgba(200,240,76,0.3); transform: translateY(-3px); }
+.stat-card:hover { border-color: rgba(122,31,43,0.4); transform: translateY(-3px); }
 .stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.3rem; }
 .stat-label { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.04em; }
 .certs-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
@@ -294,7 +304,7 @@ section { padding: 6rem 5%; position: relative; z-index: 1; }
 #skills { background: var(--bg); }
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
 .skill-group { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; transition: border-color 0.2s; }
-.skill-group:hover { border-color: rgba(200,240,76,0.2); }
+.skill-group:hover { border-color: rgba(122,31,43,0.35); }
 .skill-group-title { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
 .skill-items { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .skill-item {
@@ -302,7 +312,25 @@ section { padding: 6rem 5%; position: relative; z-index: 1; }
   color: var(--text); font-size: 0.82rem; padding: 0.3rem 0.8rem; border-radius: 6px;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.skill-item:hover { background: rgba(200,240,76,0.1); border-color: rgba(200,240,76,0.3); color: var(--accent); }
+.skill-item:hover { background: rgba(122,31,43,0.14); border-color: rgba(122,31,43,0.35); color: var(--accent); }
+
+@media (min-width: 992px) {
+  .skills-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .skills-grid .skill-group {
+    grid-column: span 2;
+  }
+
+  .skills-grid .skill-group:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .skills-grid .skill-group:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+}
 
 /* CONTACT */
 #contact { background: var(--bg2); }
@@ -316,7 +344,7 @@ section { padding: 6rem 5%; position: relative; z-index: 1; }
   padding: 0.8rem 1rem;
   background: var(--card); border: 1px solid var(--border); border-radius: 10px;
 }
-.contact-link:hover { color: var(--accent); border-color: rgba(200,240,76,0.3); transform: translateX(4px); }
+.contact-link:hover { color: var(--accent); border-color: rgba(122,31,43,0.4); transform: translateX(4px); }
 .contact-link i { width: 18px; color: var(--accent); }
 .contact-right { display: flex; flex-direction: column; gap: 0.8rem; }
 .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
@@ -330,7 +358,7 @@ section { padding: 6rem 5%; position: relative; z-index: 1; }
 .form-field input:focus, .form-field textarea:focus { border-color: var(--accent); }
 .form-field textarea { min-height: 120px; }
 .form-submit {
-  background: var(--accent); color: #0e0e10; border: none;
+  background: var(--accent); color: var(--accent-contrast); border: none;
   padding: 0.8rem 2rem; border-radius: 50px;
   font-family: var(--font-body); font-size: 0.9rem; font-weight: 500;
   cursor: pointer; transition: background 0.2s, transform 0.15s; align-self: flex-start; margin-top: 0.3rem;
@@ -358,6 +386,8 @@ footer {
   .about-grid { grid-template-columns: 1fr; gap: 2rem; }
   .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
   .projects-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .skills-grid .skill-group { grid-column: auto; }
   footer { flex-direction: column; gap: 0.5rem; text-align: center; }
   .edu-card { flex-direction: column; }
   .edu-year { text-align: left; }
